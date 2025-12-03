@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertex Viruses - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="shortcut icon" href="./image/logo.png" type="image/x-icon">  
+  <style>
+    /* Nav bar styles */
+    #Hello{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        /* Darker blue shade with 90% opacity: #0C2D50 (from Register/Contact consistency) */
+        background-color:rgba(12, 45, 80, 0.9); 
+        backdrop-filter: blur(8px);    
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 2px solid #203e5c; /* Subtle blue border */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* General Body styles */
+    body{
+        /* Solid color of the Nav Bar's dark blue tone: #0C2D50 */
+        background-color: #0C2D50; 
+        padding: 0;
+        line-height: 1.6;
+        color: white;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* General Heading styles */
+    h1{
+        padding-left: 6px;
+        font-size: 1.8rem;
+        font-weight: 800;
+        transition: 0.5s;
+        color: white !important;
+        text-shadow: none;
+    }
+    
+    /* Nav Link styles */
+    .nav-link{
+        color: white;
+        transition: 0.5s;
+    }
+    .nav-link:hover{
+        color: #3b82f6; /* Subtle blue highlight on hover */
+        text-decoration: underline;
+    }
+
+    /* Modal Styling for consistency */
+    .modal-content {
+        background-color: #0a1a2f; 
+        color: white;
+        border: 2px solid #3b82f6;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    }
+    
+    .modal-header {
+        border-bottom-color: #3b82f6;
+    }
+    
+    /* Card Styles (for WHAT IS, CARE CENTER, VACCINATION, SYMPTOMS sections) */
+    .card, .virus-item, .protection-item {
+        background: rgba(18, 52, 86, 0.7); /* Darker transparent blue */
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: white;
+    }
+    
+    /* Input/Form styling for consistency */
+    .form-control {
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: 2px solid rgba(59, 130, 246, 0.4);
+    }
+    .form-control:focus {
+        background-color: rgba(0, 0, 0, 0.7);
+        border-color: #3b82f6;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+    }
+
+    /* Custom Button Style */
+    .btn-custom-info {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        transition: background-color 0.3s, transform 0.3s;
+    }
+    .btn-custom-info:hover {
+        background-color: #2563eb;
+        transform: translateY(-1px);
+    }
+    
+    /* Subscribe Button Style */
+    #subscribeBtn {
+      background: #3b82f6 !important; /* Blue background */
+      border-color: #3b82f6 !important;
+      color: white !important;
+    }
+
+    /* Virus Item Grid Layout on Mobile */
+    .cerd {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    
+    /* Footer Link color correction */
+    .footer a.text-reset {
+        color: white;
+        text-decoration: none;
+    }
+    .footer a.text-reset:hover {
+        color: #3b82f6;
+    }
+
+    /* Fixing the original card layout for the "What is" section */
+    .card img {
+        float: left; 
+        margin-right: 20px; 
+        margin-bottom: 10px;
+    }
+    
+    @media (max-width: 768px) {
+        .card img {
+            float: none;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 15px;
+            display: block;
+        }
+    }
+    
+    /* --- NEW BANNER STYLES --- */
+    .new-banner-container {
+        position: relative;
+        height: 500px; /* Adjust height as needed */
+        overflow: hidden;
+    }
+
+    .new-banner-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* "Blurt type" effect: subtle blur and scale for cinematic feel */
+        filter: blur(2px); 
+        transform: scale(1.05);
+    }
+
+    .banner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Dark gradient mask to enhance the glowing center */
+        background: radial-gradient(circle at center, rgba(12, 45, 80, 0.3) 0%, rgba(12, 45, 80, 0.9) 80%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .banner-content {
+        z-index: 3;
+        padding: 20px;
+    }
+
+    .banner-content h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        text-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+        margin-bottom: 20px;
+        color: white;
+    }
+    /* --- END NEW BANNER STYLES --- */
+  </style>
+</head>
+<body>
+ <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="infoModalLabel">Virus Information</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info">
+          <h2 id="modal-virus-name"></h2>
+          <p id="modal-virus-spread"></p>
+          <p id="modal-virus-symptoms"></p>
+          <p id="modal-virus-prevention"></p>
+          <p>
+            **Detailed Description:** <span id="modal-virus-description"></span>
+          </p>
+        </div>
+        <div class="modal-form mt-4">
+          <h4>Book an Appointment</h4>
+          <form id="appointmentForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="contactEmail" class="form-label">Email / Phone</label>
+              <input type="text" class="form-control" id="contactEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="appointmentDate" class="form-label">Preferred Date</label>
+              <input type="date" class="form-control" id="appointmentDate" required>
+            </div>
+            <div class="mb-3">
+              <label for="virusName" class="form-label">Virus of Concern</label>
+              <input type="text" class="form-control" id="virusName" readonly>
+            </div>
+            <button type="submit" class="btn btn-custom-info w-100" id="bookAppointmentBtn">Book Appointment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="navbar navbar-expand-lg" id="Hello">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><img src="./image/logo.png" height="80px" alt=""></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="background-color: white;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="About.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./addtocart (1) (1).html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="branches.html">Branches</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+  
+  <section class="new-banner-container">
+    <img src="./image/banner img.webp" class="new-banner-img" alt="Global Digital Network">
+    <div class="banner-overlay">
+        <div class="banner-content">
+            <h1>GLOBAL VIRUS AWARENESS</h1>
+            <p class="lead mb-4">Stay informed, stay protected. Your health is our mission.</p>
+            <button class="btn btn-custom-info btn-lg more-info-btn" data-virus-name="General Inquiry / Care Center" style="min-width: 200px;">
+                <i class="fas fa-handshake me-2"></i> Find a Care Center
+            </button>
+        </div>
+    </div>
+  </section>
+  
+  <hr class="border-secondary">
+  <section class="container py-5">
+     <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">WHAT IS VERTEX VIRUSES?</h1>
+    <div class="card p-4 d-flex flex-column flex-md-row align-items-center">
+        <img src="./image/microscope.png" alt="Microscopic view of a virus" style="width: 300px; height: auto; max-width: 100%; border-radius: 10px;">
+        <div class="ms-md-4 mt-3 mt-md-0">
+            <p>
+                Vertex Viruses are a group of harmful microscopic organisms that enter the human body and rapidly multiply inside living cells. These viruses target different body systems such as the respiratory system, digestive system, nervous system, liver, and immune defenses. Once inside the body, they invade healthy cells, disrupt normal functions, and can cause diseases ranging from mild symptoms to serious medical conditions.
+            </p>
+            <p>
+                They spread from person to person through several ways, including direct contact, droplets in the air, contaminated surfaces, insect bites, and infected food or water. Depending on the type of virus, patients may experience fever, cough, vomiting, rashes, muscle pain, headaches, or breathing difficulties.
+            </p>
+            <p>
+                Modern healthcare focuses on early diagnosis, proper treatment, vaccination, hygiene awareness, and preventive measures to protect communities from viral outbreaks. Understanding how viruses spread helps us reduce infections and promote a healthier lifestyle.
+            </p>
+        </div>
+    </div>
+  </section><hr class="border-secondary">
+  <section class="container py-5">
+        <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;"><span style="text-decoration: underline #3b82f6;">CATEGORIES </span>OF VIRUSES</h1>
+
+    <div class="cerd">
+      <div class="virus-item" data-virus-name="Coronavirus (COVID-19)" data-virus-spread="Air droplets" data-virus-symptoms="Fever, cough, breathing issue" data-virus-prevention="Mask, vaccination" data-virus-description="A respiratory illness that caused a global pandemic. It affects the lungs and can lead to severe complications, especially in vulnerable populations.">
+        <h1 style="font-size: 1.5rem;">Coronavirus (COVID-19)</h1>
+        <p>Spread: Air droplets</p>
+        <p>Symptoms: Fever, cough, breathing issue</p>
+        <p>Prevention: Mask, vaccination</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="Dengue Virus" data-virus-spread="Mosquito bite (Aedes)" data-virus-symptoms="High fever, severe bone pain" data-virus-prevention="No stagnant water, mosquito control" data-virus-description="A mosquito-borne illness common in tropical and subtropical regions. It can lead to severe dengue (hemorrhagic fever), which is life-threatening.">
+        <h1 style="font-size: 1.5rem;">Dengue Virus</h1>
+        <p>Spread: Mosquito bite (Aedes)</p>
+        <p>Symptoms: High fever, bone pain</p>
+        <p>Prevention: No stagnant water, mosquito control</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="Ebola Virus" data-virus-spread="Blood / body fluids" data-virus-symptoms="High fever, bleeding, organ failure" data-virus-prevention="Avoid contact, strict hygiene" data-virus-description="A rare but severe and often fatal disease. It is transmitted through direct contact with blood, body fluids, and organs of infected people or animals.">
+        <h1 style="font-size: 1.5rem;">Ebola Virus</h1>
+        <p>Spread: Blood / body fluids</p>
+        <p>Symptoms: High fever, bleeding, organ failure</p>
+        <p>Prevention: Avoid contact</p>
+         <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="Zika Virus" data-virus-spread="Mosquito bite, sexual contact" data-virus-symptoms="Fever, rash, joint pain, conjunctivitis" data-virus-prevention="Mosquito control, safe sex" data-virus-description="Primarily transmitted by Aedes mosquitoes. It is particularly dangerous for pregnant women as it can cause birth defects like microcephaly in the baby.">
+        <h1 style="font-size: 1.5rem;">Zika Virus</h1>
+        <p>Spread: Mosquito bite</p>
+        <p>Symptoms: Fever, rash, joint pain</p>
+        <p>Prevention: Mosquito control</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="Influenza (Flu) Virus" data-virus-spread="Coughing, sneezing (air droplets)" data-virus-symptoms="Fever, muscle aches, sore throat, cough" data-virus-prevention="Vaccination, hand hygiene" data-virus-description="A common, highly contagious respiratory illness. Seasonal outbreaks occur globally, making annual vaccination important for protection.">
+        <h1 style="font-size: 1.5rem;">Influenza (Flu) Virus</h1>
+        <p>Spread: Coughing, sneezing</p>
+        <p>Common worldwide → easy to explain</p>
+        <p>Prevention: Vaccination</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="HIV (Human Immunodeficiency Virus)" data-virus-spread="Blood contact, unsafe practices" data-virus-symptoms="Flu-like illness, weakens immune system" data-virus-prevention="Safe practices, PrEP medication" data-virus-description="Attacks the body's immune system. If left untreated, it can lead to AIDS. Modern medicine allows people with HIV to live long, healthy lives.">
+        <h1 style="font-size: 1.5rem;">HIV <h6> (Human Immunodeficiency Virus)</h6></h1>
+        <p>Spread: Blood contact, unsafe practices</p>
+        <p>Weakens immune system</p>
+        <p>Prevention: Safe practices</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="Hepatitis Virus (B & C)" data-virus-spread="Dirty needles, blood, body fluids" data-virus-symptoms="Jaundice, fatigue, abdominal pain" data-virus-prevention="Vaccinate, safe blood practices, hygiene" data-virus-description="Causes inflammation of the liver. Types B and C can lead to chronic infection, cirrhosis, and liver cancer. Effective vaccines are available for Type B.">
+        <h1 style="font-size: 1.5rem;">Hepatitis Virus (B & C)</h1>
+        <p>Spread: Dirty needles, blood</p>
+        <p>Damages liver</p>
+        <p>Prevention: Vaccinate / Hygiene</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+      <div class="virus-item" data-virus-name="Rabies Virus" data-virus-spread="Bite from an infected animal (dog, bat, etc.)" data-virus-symptoms="Fever, headache, aggression, hydrophobia" data-virus-prevention="Vaccinate pets, post-exposure prophylaxis" data-virus-description="A deadly viral disease that attacks the central nervous system. Once symptoms appear, it is almost always fatal. Vaccination is key for prevention.">
+        <h1 style="font-size: 1.5rem;">Rabies Virus</h1>
+        <p>Spread: Dog bites</p>
+        <p>Attacks brain symptoms are scary</p>
+        <p>Prevention: Vaccinate pets</p>
+        <button class="btn btn-custom-info more-info-btn">More information</button>
+      </div>
+    </div>
+  </section><hr class="border-secondary">
+ <section class="container py-5">
+  <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">Care Center</h1>
+    <div class="card p-4">
+      <p>
+          At Vertex Care Center, we provide 24/7 comprehensive guidance and treatment for viral infections.
+          Our team of expert doctors and healthcare professionals is dedicated to ensuring your safety and wellbeing.
+          We use modern facilities, advanced medical equipment, and proven preventive measures to help you recover faster 
+          and stay protected from future infections. Whether it’s diagnosis, treatment, or awareness, our center is 
+          committed to providing reliable support to individuals and communities.
+      </p>               
+       <button class="btn btn-custom-info more-info-btn" data-virus-name="General Inquiry / Care Center" style="margin-top: 35px;">Book Appointment</button>
+    </div>
+  </section><hr class="border-secondary">
+  <section class="container py-5">
+    <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">VACCINATION</h1>
+    <div class="card p-4">
+        <img src="./image/vaccine.png" alt="Vaccination Icon" style="width: 120px; margin: 10px auto; display: block;">
+      <p>Vaccination is a safe and effective way to protect your body against harmful viruses. It trains your immune system to recognize and fight infections before they can make you sick.</p>
+      <h3 class="mt-4">Why is Vaccination Important?</h3>
+      <ul class="list-unstyled">
+          <li><i class="fas fa-check-circle me-2 text-info"></i> Reduces the risk of severe illness</li>
+          <li><i class="fas fa-check-circle me-2 text-info"></i> Helps control the spread of viruses</li>
+          <li><i class="fas fa-check-circle me-2 text-info"></i> Protects people with weak immunity</li>
+          <li><i class="fas fa-check-circle me-2 text-info"></i> Decreases hospitalization rates</li>
+      </ul>
+      <h3 class="mt-4">How Does it Work?</h3>
+      <p>Vaccines introduce weakened or inactive virus particles to your body. This allows the immune system to create antibodies and remember the virus, providing future protection.</p>
+      <h3 class="mt-4">Who Should Get Vaccinated?</h3>
+      <ul class="list-unstyled">
+          <li><i class="fas fa-user-graduate me-2 text-info"></i> Children</li>
+          <li><i class="fas fa-users me-2 text-info"></i> Elderly people</li>
+          <li><i class="fas fa-user-nurse me-2 text-info"></i> Healthcare workers</li>
+          <li><i class="fas fa-procedures me-2 text-info"></i> People with medical history</li>
+      </ul>
+      <h3 class="mt-4">Side Effects (Normal & Temporary)</h3>
+      <ul class="list-unstyled">
+          <li><i class="fas fa-thermometer-half me-2 text-warning"></i> Mild fever</li>
+          <li><i class="fas fa-syringe me-2 text-warning"></i> Sore arm</li>
+          <li><i class="fas fa-hourglass-half me-2 text-warning"></i> Fatigue</li>
+          <li><i class="fas fa-head-side-mask me-2 text-warning"></i> Headache</li>
+      </ul>
+      <h3 class="mt-4">Benefits</h3>
+      <ul class="list-unstyled">
+          <li><i class="fas fa-shield-alt me-2 text-success"></i> Safer future</li>
+          <li><i class="fas fa-heartbeat me-2 text-success"></i> Stronger immunity</li>
+          <li><i class="fas fa-globe-asia me-2 text-success"></i> Community protection</li>
+      </ul>
+  </div>
+  </section><hr class="border-secondary">
+  <section class="container py-5">
+          <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">SYMPTOMS</h1>
+
+    <div class="card p-4">      
+      <p>Viruses affect the human body in different ways depending on immunity, age, and health condition. Below are the most common symptoms experienced by infected patients:</p>
+      <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <h3 style="font-size: 1.3rem;"><i class="fas fa-thermometer-three-quarters me-2 text-danger"></i> High Fever</h3>
+            <p>A sudden increase in body temperature is one of the earliest signs of viral infection.</p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 style="font-size: 1.3rem;"><i class="fas fa-head-side-mask me-2 text-info"></i> Cough & Cold</h3>
+            <p>Sneezing, runny nose, and irritation in the throat are common symptoms.</p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 style="font-size: 1.3rem;"><i class="fas fa-tired me-2 text-warning"></i> Fatigue</h3>
+            <p>Low energy, weakness, and tiredness due to the body's immune response.</p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 style="font-size: 1.3rem;"><i class="fas fa-lungs me-2 text-primary"></i> Breathing Difficulty</h3>
+            <p>Difficulty in breathing or shortness of breath, especially in respiratory viruses.</p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 style="font-size: 1.3rem;"><i class="fas fa-stomach me-2 text-success"></i> Nausea & Vomiting</h3>
+            <p>Stomach discomfort and vomiting can occur in some infections.</p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h3 style="font-size: 1.3rem;"><i class="fas fa-headache me-2 text-secondary"></i> Headache & Body Pain</h3>
+            <p>Headaches and muscle pain as the body fights against viral particles.</p>
+        </div>
+      </div>
+    </div>
+  </section><hr class="border-secondary">
+<section class="container py-5">
+  <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;">How to Protect Yourself from Viruses</h1>
+
+  <div class="row"> 
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="protection-item text-center">
+          <i class="fas fa-hand-holding-water fa-3x mb-3 text-info"></i>
+          <h3>Wash Hands Frequently</h3>
+          <p>Use soap for at least 20 seconds.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="protection-item text-center">
+          <i class="fas fa-head-side-mask fa-3x mb-3 text-info"></i>
+          <h3>Wear a Mask</h3>
+          <p>Especially in crowded areas.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="protection-item text-center">
+          <i class="fas fa-people-arrows fa-3x mb-3 text-info"></i>
+          <h3>Maintain Social Distance</h3>
+          <p>Stay at least 1 meter apart from others.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="protection-item text-center">
+          <i class="fas fa-shield-virus fa-3x mb-3 text-info"></i>
+          <h3> Get Vaccinated</h3>
+          <p>Regular vaccination helps prevent infection.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="protection-item text-center">
+          <i class="fas fa-user-slash fa-3x mb-3 text-info"></i>
+          <h3>Avoid Touching Face</h3>
+          <p>Eyes, nose, and mouth can transmit germs.</p>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="protection-item text-center">
+          <i class="fas fa-pump-soap fa-3x mb-3 text-info"></i>
+          <h3>Use Sanitizer</h3>
+          <p>Keep alcohol-based sanitizer handy.</p>
+      </div>
+    </div>
+  </div>
+</section><hr class="border-secondary">
+<section class="container py-5">
+  <h1 style="text-align: center; font-size: 2.5rem;"><b>AWARENESS</b></h1>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h3 class="mb-0">Awareness is the first step toward protection. Knowing how viruses spread helps us stop them before they harm.</h3>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h3 class="mb-0">
+          Stay informed, stay careful, and help others fight against viral infections for a healthier world.
+        </h3>
+      </div>
+    </div>
+  </div>
+</section><hr class="border-secondary">
+<section class="container py-5 text-center">
+  <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;"><span style="text-decoration: underline #3b82f6;">SUBSCRIBE </span>TO OUR WEBPAGE</h1>
+  <div class="mb-4">
+    <a data-mdb-ripple-init class="btn btn-outline-info btn-floating m-1" href="#!" role="button" style="border-radius: 50%;"><i class="fab fa-facebook-f"></i></a>
+    <a data-mdb-ripple-init class="btn btn-outline-info btn-floating m-1" href="#!" role="button" style="border-radius: 50%;"><i class="fab fa-twitter"></i></a>
+    <a data-mdb-ripple-init class="btn btn-outline-info btn-floating m-1" href="#!" role="button" style="border-radius: 50%;"><i class="fab fa-google"></i></a>
+    <a data-mdb-ripple-init class="btn btn-outline-info btn-floating m-1" href="#!" role="button" style="border-radius: 50%;"><i class="fab fa-instagram"></i></a>
+    <a data-mdb-ripple-init class="btn btn-outline-info btn-floating m-1" href="#!" role="button" style="border-radius: 50%;"><i class="fab fa-linkedin-in"></i></a>
+    <a data-mdb-ripple-init class="btn btn-outline-info btn-floating m-1" href="#!" role="button" style="border-radius: 50%;"><i class="fab fa-github"></i></a>
+  </div>
+  <section class="">
+    <form id="subscribeForm"> <div class="row d-flex justify-content-center">
+        <div class="col-auto">
+          <p class="pt-2">
+            <strong>Sign up for our newsletter</strong>
+          </p>
+        </div>
+        <div class="col-md-5 col-12">
+          <div data-mdb-input-init class="form-outline mb-4">
+            <input type="email" id="form5Example24" class="form-control" required style="color: white; border-color: rgba(255,255,255,0.4);" />
+            <label class="form-label" for="form5Example24" style="color: white;">Email address</label>
+          </div>
+        </div>
+        <div class="col-auto">
+          <button data-mdb-ripple-init type="submit" class="btn mb-4" id="subscribeBtn">
+            Subscribe
+          </button>
+        </div>
+        </div>
+      </form>
+  </section>
+</section><hr class="border-secondary">
+    <footer class="text-center text-lg-start bg-dark text-light">
+  <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+    <div class="me-5 d-none d-lg-block">
+      <span>Stay connected with us:</span>
+    </div>
+
+    <div>
+      <a href="#" class="me-4 text-reset"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="me-4 text-reset"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="me-4 text-reset"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="me-4 text-reset"><i class="fab fa-youtube"></i></a>
+      <a href="#" class="me-4 text-reset"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </section>
+
+  <section class="mt-4">
+    <div class="container text-center text-md-start">
+      <div class="row mt-3">
+
+        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+          <h5 class="text-uppercase fw-bold mb-3">
+            <i class="fas fa-virus me-2"></i>Vertex Viruses
+          </h5>
+          <p style="font-size: 15px;">
+            Vertex Viruses is an informative platform that helps you learn about
+            different viruses, their symptoms, prevention, vaccination, and
+            awareness. Our mission is to keep people safe and educated with
+            authentic information.
+          </p>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+          <h5 class="text-uppercase fw-bold mb-3">Quick Links</h5>
+          <p><a href="index.html" class="text-reset">Home</a></p>
+          <p><a href="About.html" class="text-reset">About</a></p>
+          <p><a href="Contact.html" class="text-reset">Contact</a></p>
+          <p><a href="Register.html" class="text-reset">Register</a></p>
+        </div>
+
+        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+          <h5 class="text-uppercase fw-bold mb-3">Useful Info</h5>
+          <p><a href="#" class="text-reset">Symptoms</a></p>
+          <p><a href="#" class="text-reset">Prevention</a></p>
+          <p><a href="#" class="text-reset">Vaccination</a></p>
+          <p><a href="#" class="text-reset">Awareness</a></p>
+        </div>
+
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+          <h5 class="text-uppercase fw-bold mb-3">Contact</h5>
+          <p><i class="fas fa-home me-3"></i> Karachi, Pakistan</p>
+          <p><i class="fas fa-envelope me-3"></i> support@vertexviruses.com</p>
+          <p><i class="fas fa-phone me-3"></i> +92 300 1234567</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="text-center p-3" style="background-color: rgba(255,255,255,0.1); font-size: 15px;">
+    © 2025 Vertex Viruses — All Rights Reserved.
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script>
+    // Data Structure for Virus Information
+    const viruses = [
+        { 
+            name: "Coronavirus (COVID-19)",
+            spread: "Air droplets", 
+            symptoms: "Fever, cough, breathing issue", 
+            prevention: "Mask, vaccination",
+            description: "A respiratory illness that caused a global pandemic. It affects the lungs and can lead to severe complications, especially in vulnerable populations."
+        },
+        { 
+            name: "Dengue Virus",
+            spread: "Mosquito bite (Aedes)", 
+            symptoms: "High fever, severe bone pain", 
+            prevention: "No stagnant water, mosquito control",
+            description: "A mosquito-borne illness common in tropical and subtropical regions. It can lead to severe dengue (hemorrhagic fever), which is life-threatening."
+        },
+        { 
+            name: "Ebola Virus",
+            spread: "Blood / body fluids", 
+            symptoms: "High fever, bleeding, organ failure", 
+            prevention: "Avoid contact, strict hygiene",
+            description: "A rare but severe and often fatal disease. It is transmitted through direct contact with blood, body fluids, and organs of infected people or animals."
+        },
+        { 
+            name: "Zika Virus",
+            spread: "Mosquito bite, sexual contact", 
+            symptoms: "Fever, rash, joint pain, conjunctivitis", 
+            prevention: "Mosquito control, safe sex",
+            description: "Primarily transmitted by Aedes mosquitoes. It is particularly dangerous for pregnant women as it can cause birth defects like microcephaly in the baby."
+        },
+        { 
+            name: "Influenza (Flu) Virus",
+            spread: "Coughing, sneezing (air droplets)", 
+            symptoms: "Fever, muscle aches, sore throat, cough", 
+            prevention: "Vaccination, hand hygiene",
+            description: "A common, highly contagious respiratory illness. Seasonal outbreaks occur globally, making annual vaccination important for protection."
+        },
+        { 
+            name: "HIV (Human Immunodeficiency Virus)",
+            spread: "Blood contact, unsafe practices", 
+            symptoms: "Flu-like illness, weakens immune system", 
+            prevention: "Safe practices, PrEP medication",
+            description: "Attacks the body's immune system. If left untreated, it can lead to AIDS. Modern medicine allows people with HIV to live long, healthy lives."
+        },
+        { 
+            name: "Hepatitis Virus (B & C)",
+            spread: "Dirty needles, blood, body fluids", 
+            symptoms: "Jaundice, fatigue, abdominal pain", 
+            prevention: "Vaccinate, safe blood practices, hygiene",
+            description: "Causes inflammation of the liver. Types B and C can lead to chronic infection, cirrhosis, and liver cancer. Effective vaccines are available for Type B."
+        },
+        { 
+            name: "Rabies Virus",
+            spread: "Bite from an infected animal (dog, bat, etc.)", 
+            symptoms: "Fever, headache, aggression, hydrophobia", 
+            prevention: "Vaccinate pets, post-exposure prophylaxis",
+            description: "A deadly viral disease that attacks the central nervous system. Once symptoms appear, it is almost always fatal. Vaccination is key for prevention."
+        },
+        { 
+            name: "General Inquiry / Care Center",
+            spread: "N/A", 
+            symptoms: "N/A", 
+            prevention: "N/A",
+            description: "Use this option for general inquiries or booking an appointment with the care center without specifying a virus."
+        }
+    ];
+
+    // Function to populate and show the modal
+    function showVirusInfo(virusName) {
+        const virus = viruses.find(v => v.name === virusName);
+
+        if (virus) {
+            document.getElementById('modal-virus-name').textContent = virus.name;
+            document.getElementById('modal-virus-spread').innerHTML = `<strong>Spread:</strong> ${virus.spread}`;
+            document.getElementById('modal-virus-symptoms').innerHTML = `<strong>Symptoms:</strong> ${virus.symptoms}`;
+            document.getElementById('modal-virus-prevention').innerHTML = `<strong>Prevention:</strong> ${virus.prevention}`;
+            document.getElementById('modal-virus-description').textContent = virus.description;
+            
+            // Set the virus name in the appointment form
+            document.getElementById('virusName').value = virus.name;
+
+            // Show the modal
+            const infoModal = new bootstrap.Modal(document.getElementById('infoModal'));
+            infoModal.show();
+        } else {
+            // Use a custom alert function for errors instead of window.alert
+            customAlert("Error: Virus information not found.");
+        }
+    }
+
+    // Attach click listeners to all "More information" buttons
+    document.addEventListener('DOMContentLoaded', () => {
+        const infoButtons = document.querySelectorAll('.more-info-btn');
+        infoButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const virusName = button.getAttribute('data-virus-name') || "General Inquiry / Care Center";
+                showVirusInfo(virusName);
+            });
+        });
+        
+        // Handle Appointment Form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const contact = document.getElementById('contactEmail').value;
+            const date = document.getElementById('appointmentDate').value;
+            const virus = document.getElementById('virusName').value;
+
+            // Log submission (simulated API call)
+            console.log("Appointment Booked (Simulated):", {
+                fullName,
+                contact,
+                date,
+                virus
+            });
+
+            // Replace modal content with success message
+            const modalBody = document.querySelector('#infoModal .modal-body');
+            modalBody.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-calendar-check fa-4x text-success mb-3"></i>
+                    <h4 class="text-success">Appointment Confirmed!</h4>
+                    <p>Thank you, ${fullName}. Your appointment for <strong>${virus}</strong> on <strong>${date}</strong> has been successfully booked. We will contact you soon!</p>
+                </div>
+            `;
+            
+            // Disable the close button for a moment, then allow closing
+            const closeButton = document.querySelector('#infoModal .btn-close');
+            if(closeButton) closeButton.disabled = true;
+
+            setTimeout(() => {
+                if(closeButton) closeButton.disabled = false;
+            }, 3000);
+            
+            // Optionally, hide the modal after a delay
+            // setTimeout(() => {
+            //     const infoModal = bootstrap.Modal.getInstance(document.getElementById('infoModal'));
+            //     if(infoModal) infoModal.hide();
+            // }, 4000);
+        });
+        
+        // Handle Newsletter Subscription
+        document.getElementById('subscribeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('form5Example24').value;
+            console.log("Newsletter Subscription (Simulated):", { email });
+            
+            // Show a simple success message
+            const subscribeBtn = document.getElementById('subscribeBtn');
+            subscribeBtn.textContent = 'Subscribed!';
+            subscribeBtn.classList.remove('btn-outline-info');
+            subscribeBtn.classList.add('btn-success');
+            subscribeBtn.disabled = true;
+
+            setTimeout(() => {
+                subscribeBtn.textContent = 'Subscribe';
+                subscribeBtn.classList.add('btn-outline-info');
+                subscribeBtn.classList.remove('btn-success');
+                subscribeBtn.disabled = false;
+                document.getElementById('form5Example24').value = '';
+            }, 3000);
+        });
+    });
+
+    // Custom Modal Alert function (replacing default alert())
+    function customAlert(message) {
+        const modalHtml = `
+            <div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-danger">
+                            <h5 class="modal-title" id="customAlertModalLabel" style="color: white;">Information</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i> ${message}</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">OK</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        const alertModal = new bootstrap.Modal(document.getElementById('customAlertModal'));
+        alertModal.show();
+
+        // Clean up the modal element after it is hidden
+        document.getElementById('customAlertModal').addEventListener('hidden.bs.modal', function () {
+            this.remove();
+        });
+    }
+  </script> </body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Viruses | Contact Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="shortcut icon" href="./image/logo.png" type="image/x-icon">  
+
+    <style>
+        /* Nav bar styles */
+        #Hello{ display: flex; align-items: center; justify-content: space-between; padding: 10px; background-color:rgba(12, 45, 80, 0.9); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #203e5c; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+        body{ background-color: #0C2D50; padding: 0; line-height: 1.6; color: white; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; min-height: 100vh;}
+        h1{ padding-left: 6px; font-size: 1.8rem; font-weight: 800; transition: 0.5s; color: white !important; text-shadow: none; }
+        .nav-link{ color: white; transition: 0.5s; }
+        .nav-link:hover{ color: #3b82f6; text-decoration: underline; }
+        
+        /* Contact Section styles */
+        .contact-section { padding: 80px 0; }
+        .contact-container { width: 90%; max-width: 1000px; margin: auto; padding: 50px; background: rgba(18, 52, 86, 0.7); border-radius: 20px; backdrop-filter: blur(20px); color: white; box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); border: 1px solid rgba(59, 130, 246, 0.3); }
+        
+        .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .contact-form .full-width { grid-column: 1 / -1; }
+        .contact-form input, .contact-form textarea { padding: 18px; border: 2px solid rgba(59, 130, 246, 0.4); outline: none; border-radius: 15px; background: rgba(0, 0, 0, 0.6); color: white; font-size: 1.05rem; transition: border-color 0.4s, box-shadow 0.4s; width: 100%; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.7); background: rgba(0, 0, 0, 0.7); }
+        .contact-form input::placeholder, .contact-form textarea::placeholder { color: #ccc; opacity: 0.8; }
+        
+        .contact-form button { padding: 15px 25px; background-color: #3b82f6; color: white; border: none; border-radius: 15px; cursor: pointer; font-weight: bold; font-size: 1.2rem; letter-spacing: 1px; transition: 0.4s; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); }
+        .contact-form button:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7); background-color: #2563eb; }
+        
+        .map { margin-top: 50px; border-radius: 20px; overflow: hidden; border: 3px solid #3b82f6; box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); }
+        .contact-details h3 { color: white !important; font-size: 1.6rem; }
+        .contact-details p { font-size: 1.2rem; color: #ddd; }
+        
+        .modal-content { background-color: #0a1a2f; color: white; border: 2px solid #3b82f6; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 0, 0, 0.7); }
+        .modal-header { border-bottom-color: #3b82f6; }
+        .btn-close-white { filter: invert(1); }
+        
+        /* Footer push to bottom */
+        footer { margin-top: auto; }
+
+        @media (max-width: 768px) {
+            .contact-container { padding: 30px; }
+            .contact-form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg" id="Hello">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><img src="./image/logo.png" height="80px" alt=""></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="background-color: white;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="About.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./addtocart (1) (1).html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="branches.html">Branches</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <section class="contact-section">
+        <div class="contact-container">
+            <h1 class="text-center mb-5" style="font-size: 3rem; color: white; text-shadow: none;">CONNECT WITH OUR RESEARCH TEAM</h1>
+            
+            <form class="contact-form" id="contactForm">
+                <input type="text" id="name" name="name" placeholder="Full Name" required>
+                <input type="email" id="email" name="email" placeholder="Professional Email Address" required>
+                <input type="tel" id="phone" name="phone" placeholder="Phone Number (Optional)">
+                <input type="text" id="subject" name="subject" placeholder="Subject of Inquiry" required>
+                <textarea id="message" name="message" placeholder="Your Detailed Message / Inquiry" rows="6" class="full-width" required></textarea>
+                <button type="submit" class="full-width">Submit Inquiry</button>
+            </form>
+
+            <div class="row text-center mt-5 contact-details">
+                <div class="col-md-6 mb-4">
+                    <h3 class="fw-bold"><i class="fas fa-envelope me-2"></i> Email Support</h3>
+                    <p class="fs-5">support@vertexviruses.com</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h3 class="fw-bold"><i class="fas fa-phone me-2"></i> Technical Helpline</h3>
+                    <p class="fs-5">+92 300 1234567</p>
+                </div>
+            </div>
+
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.556083824419!2d67.03470777465508!3d24.81201924695416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33eabc432d4a7%3A0x644c67d2f065e03c!2sAptech%20Computer%20Education!5e0!3m2!1sen!2s!4v1700000000000" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <div class="modal fade" id="submissionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" style="color: white;"><i class="fas fa-paper-plane me-2"></i> Inquiry Sent!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-success fw-bold"><i class="fas fa-check-circle me-2"></i> Thank you for connecting.</p>
+                    <p>Your message has been saved to our database (Admin Dashboard).</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-info" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-lg-start bg-dark text-light">
+        <div class="text-center p-3" style="background-color: rgba(255,255,255,0.1); font-size: 15px;">
+            © 2025 Vertex Viruses — All Rights Reserved.
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            
+            // 1. Create Data Object
+            const submissionData = {
+                id: "MSG-" + Date.now(), // Unique ID
+                timestamp: new Date().toLocaleString(),
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value || "N/A",
+                subject: form.subject.value,
+                message: form.message.value
+            };
+
+            // 2. Save to Local Storage
+            let existingMessages = JSON.parse(localStorage.getItem("vertexMessages")) || [];
+            existingMessages.push(submissionData);
+            localStorage.setItem("vertexMessages", JSON.stringify(existingMessages));
+
+            // 3. Show Success Modal
+            const submissionModal = new bootstrap.Modal(document.getElementById('submissionModal'));
+            submissionModal.show();
+            
+            // 4. Clear form
+            form.reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Viruses — Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="./image/logo.png" type="image/x-icon">  
+
+    <style>
+        body { background-color: #0C2D50; color: white; font-family: 'Roboto', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        #Hello { padding: 10px; background-color: rgba(12, 45, 80, 0.95); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #203e5c; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+        #Hello h1 { color: white !important; font-size: 1.8rem; font-weight: 800; padding-left: 6px; }
+        .nav-link { color: white; transition: 0.3s; }
+        .nav-link:hover { color: #3b82f6; }
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.5rem; color: white; margin-left: 20px; }
+        .cart-badge { position: absolute; top: -6px; right: -10px; background: #ff3b3b; color: white; border-radius: 50%; padding: 2px 7px; font-size: .75rem; }
+        
+        .product-card { background: rgba(18, 52, 86, .8); border-radius: 14px; padding: 18px; border: 1px solid rgba(59, 130, 246, .3); transition: .3s; height: 100%; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .product-card img { height: 220px; width: 100%; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+        .product-card h5 { min-height: 24px; font-weight: 700; }
+        .product-card p { margin: 5px 0 12px; color: #f0f0f0; } /* White Description */
+        .product-card:hover { transform: translateY(-6px); border-color: #3b82f6; box-shadow: 0 8px 20px rgba(59, 130, 246, .3); }
+        
+        .offer-badge { position: absolute; top: 8px; right: 8px; background-color: #ffcc00; color: #0C2D50; font-weight: bold; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; z-index: 10; }
+        .old-price { text-decoration: line-through; color: #bbb; font-size: 0.9em; margin-right: 10px; }
+        .addBtn { margin-top: auto; }
+
+        /* Footer */
+        .footer-section { background-color: #08172a; color: #cccccc; padding: 40px 0 20px; border-top: 3px solid #3b82f6; margin-top: auto; }
+        .footer-section h5 { color: #3b82f6; font-weight: bold; margin-bottom: 20px; }
+        .footer-section a { color: #cccccc; text-decoration: none; transition: color 0.3s; display: block; margin-bottom: 8px; }
+        .footer-section a:hover { color: #ffffff; text-decoration: underline; }
+        .social-icons a { font-size: 1.5rem; margin-right: 15px; display: inline-block; }
+        .copyright { padding-top: 15px; border-top: 1px solid rgba(59, 130, 246, 0.2); font-size: 0.9rem; color: #999; margin-top: 20px; }
+        .form-control-footer { background-color: #123456; border: 1px solid #3b82f6; color: white; }
+        
+        .btn-custom { background: #3b82f6; color: white }
+        .btn-custom:hover { background: #2563eb }
+        .modal-content { background: #08172a; color: white; border: 2px solid #3b82f6; }
+        .btn-close { filter: invert(1); }
+    </style>
+</head>
+
+<body>
+    <!-- <nav class="navbar navbar-expand-lg" id="Hello">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><h1>Vertex Viruses</h1></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="About.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./addtocart (1) (1).html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="branches.html">Branches</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+                <div class="cart-icon" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart"></i><span class="cart-badge" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </nav> -->
+    <nav class="navbar navbar-expand-lg" id="Hello">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><img src="./image/logo.png" height="80px" alt=""></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="background-color: white;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="About.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./addtocart (1) (1).html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="branches.html">Branches</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+            <div class="cart-icon" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart"></i><span class="cart-badge" id="cartCount">0</span>
+                </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-4" style="text-decoration:underline #3b82f6; text-underline-offset: 8px;">Vertex Prevention Products</h2>
+        <div id="productGrid" class="row g-4"></div>
+    </div>
+
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4"><h5>Quick Links</h5><a href="index.html">Home</a><a href="products.html">Our Products</a></div>
+                <div class="col-md-3 mb-4"><h5>Product Range</h5><a href="#">Medicines</a><a href="#">Protective Gears</a></div>
+                <div class="col-md-3 mb-4"><h5>Contact Us</h5><p>+1 234 567 8900</p><p>info@vertex.com</p></div>
+                <div class="col-md-3 mb-4"><h5>Newsletter</h5><input type="email" class="form-control form-control-footer" placeholder="Your Email"><button class="btn btn-custom mt-2 w-100">Subscribe</button></div>
+            </div>
+            <div class="text-center copyright">&copy; 2024 Vertex Viruses. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h4>Your Cart</h4><button class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body"><div id="cartItems"></div><h4 class="text-end mt-3">Total: $<span id="cartTotal">0.00</span></h4></div>
+                <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button id="checkoutBtn" class="btn btn-custom" disabled data-bs-toggle="modal" data-bs-target="#checkoutModal">Checkout</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkoutModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h4>Checkout</h4><button class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <label class="mt-2">Full Name*</label><input id="name" class="form-control" required>
+                        <label class="mt-2">Phone*</label><input id="phone" class="form-control" type="tel" required>
+                        <label class="mt-2">Email (optional)</label><input id="email" class="form-control" type="email">
+                        <label class="mt-2">Address*</label><textarea id="address" class="form-control" required></textarea>
+                        <h4 class="text-end mt-3">Total Payable: $<span id="totalAmount">0.00</span></h4>
+                        <button type="submit" class="btn btn-success w-100 mt-3">Place Order</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const products = [
+            { id: 1, name: "Anti virus Medicine", price: 49.99, description: "A highly effective oral medication for viral infections.", discount: 10, image: "./image/antivirusmedicine.jfif" },
+            { id: 2, name: "Immune Booster Pills", price: 12.50, description: "Boost your body's natural defenses daily.", discount: 0, image: "./image/booster.jpg" },
+            { id: 3, name: "Medical Grade Nitrile Gloves", price: 35.99, description: "Durable and essential protection for safe handling.", discount: 15, image: "./image/gloves.jfif" },
+            { id: 4, name: "High Safety Face Mask (N95)", price: 18.75, description: "Filters out 95% of airborne particles for maximum safety.", discount: 5, image: "./image/safety mask.jpg" },
+            { id: 5, name: "Hand Sanitizer Gel (500ml)", price: 29.99, description: "Fast-acting, non-sticky gel for hand hygiene.", discount: 0, image: "./image/senitizer.jfif" },
+            { id: 6, name: "Face Protection Shield", price: 56.99, description: "Clear, anti-fog shield for full facial protection.", discount: 20, image: "./image/shield.jpg" },
+            { id: 7, name: "Surface Disinfectant Spray", price: 22.99, description: "Kills 99.9% of germs on hard surfaces.", discount: 0, image: "./image/spray.jfif" },
+            { id: 8, name: "Advanced Viral Vaccine Dose", price: 33.99, description: "Latest formula for comprehensive viral prevention.", discount: 10, image: "./image/vaccines-2-1536x1024.jpeg" }
+        ];
+
+        let cart = [];
+
+       // ... (अन्य कोड)
+        function renderProducts() {
+            const grid = document.getElementById("productGrid"); grid.innerHTML = "";
+            products.forEach(p => {
+                const finalPrice = p.price - (p.price * (p.discount / 100));
+                
+                // ⭐ यह लाइन बदलें
+                const col = document.createElement("div"); 
+                // .col-12: <576px (Extra Small) पर 1 कार्ड प्रति रो
+                // .col-sm-6: ≥576px (Small) पर 2 कार्ड प्रति रो
+                // .col-md-4: ≥768px (Medium) पर 3 कार्ड प्रति रो
+                // .col-lg-3: ≥992px (Large) पर 4 कार्ड प्रति रो
+                col.className = "col-12 col-sm-6 col-md-4 col-lg-3"; 
+                
+                col.innerHTML = `<div class='product-card'>${p.discount > 0 ? `<div class="offer-badge">${p.discount}% OFF</div>` : ''}<img src='${p.image}' class='img-fluid rounded mb-2'><h5 class="fw-bold">${p.name}</h5><p class='text-white' style='font-size:0.9rem; min-height: 50px;'>${p.description}</p><div>${p.discount > 0 ? `<span class='old-price'>$${p.price.toFixed(2)}</span>` : ''}<span class='text-info fw-bold fs-5'>$${finalPrice.toFixed(2)}</span></div><button class='btn btn-custom w-100 addBtn' data-id='${p.id}'><i class='bi bi-cart-plus'></i> Add to Cart</button></div>`;
+                grid.appendChild(col);
+            });
+            document.querySelectorAll('.addBtn').forEach(btn => btn.addEventListener('click', () => addToCart(parseInt(btn.dataset.id))));
+        }
+// ... (अन्य कोड)
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const finalPrice = product.price - (product.price * (product.discount / 100));
+            let item = cart.find(i => i.id === id);
+            if (item) item.qty++; else cart.push({ id: product.id, name: product.name, price: finalPrice, qty: 1 });
+            updateCart();
+        }
+
+        function updateCart() {
+            const count = document.getElementById("cartCount"); count.textContent = cart.reduce((a, b) => a + b.qty, 0);
+            const list = document.getElementById("cartItems"); list.innerHTML = "";
+            let total = 0;
+            if (cart.length === 0) { list.innerHTML = '<p class="text-center text-muted">Cart empty</p>'; document.getElementById('checkoutBtn').disabled = true; }
+            else {
+                cart.forEach((i, idx) => {
+                    let t = i.qty * i.price; total += t;
+                    list.innerHTML += `<div class='d-flex justify-content-between align-items-center border-bottom py-2'><div><strong>${i.name}</strong><br><span class='text-info'>$${i.price.toFixed(2)} × ${i.qty}</span></div><div><strong>$${t.toFixed(2)}</strong><button class='btn btn-danger btn-sm ms-2' onclick='removeItem(${idx})'><i class='bi bi-trash'></i></button></div></div>`;
+                });
+                document.getElementById('checkoutBtn').disabled = false;
+            }
+            document.getElementById("cartTotal").textContent = total.toFixed(2);
+            document.getElementById("totalAmount").textContent = total.toFixed(2);
+        }
+
+        function removeItem(i) { cart.splice(i, 1); updateCart(); }
+
+        // === LOCAL STORAGE ORDER LOGIC ===
+        document.getElementById("orderForm").addEventListener("submit", e => {
+            e.preventDefault();
+            
+            // 1. Order Object banaya
+            const orderDetails = {
+                orderId: "ORD-" + Date.now(), // Unique ID
+                customerInfo: {
+                    name: document.getElementById("name").value,
+                    phone: document.getElementById("phone").value,
+                    email: document.getElementById("email").value,
+                    address: document.getElementById("address").value,
+                },
+                items: cart,
+                totalAmount: document.getElementById("totalAmount").textContent,
+                orderDate: new Date().toLocaleString()
+            };
+
+            // 2. Local Storage se purana data nikala
+            let existingOrders = JSON.parse(localStorage.getItem("vertexOrders")) || [];
+            
+            // 3. Naya order push kiya
+            existingOrders.push(orderDetails);
+            
+            // 4. Wapis Local Storage me save kiya
+            localStorage.setItem("vertexOrders", JSON.stringify(existingOrders));
+
+            // Reset UI
+            cart = []; 
+            updateCart();
+            bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+            
+            alert("Order Placed Successfully!\nData saved to Admin Dashboard.");
+        });
+
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>

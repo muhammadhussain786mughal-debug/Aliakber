@@ -1,0 +1,587 @@
+/* Base Styles */
+#Hello{
+  display: flex;
+  align-items: center;
+ justify-content: space-between;
+  padding: 10px;
+background-color:rgba(128, 128, 128, 0.3);
+ backdrop-filter: blur(60px);    
+ position: sticky;
+ top: 0;
+ z-index: 1000;
+}
+
+*{
+  font-family: sans-serif;
+}
+body{
+ background: linear-gradient(135deg, #0a1a2f, #001f3f);
+   padding: 0;
+  line-height: 1.6;
+  color: white; /* GLOBAL TEXT COLOR IS WHITE */
+}
+/* --- FIX: FORCE ALL TEXT TO BE WHITE WITHIN MAIN SECTIONS --- */
+/* Targetting all common text containers to prevent black text issue */
+.card, .protection-item, .card h1, .card h2, .card h3, .card h4, .card p,
+.protection-item h3, .protection-item p {
+    color: white !important; 
+}
+
+
+h1{
+  padding-left: 6PX;
+  font-size: 1.8rem;
+  font-weight: 800;
+  transition: 0.5s;
+}
+h1:hover{
+  text-shadow: 0 0 2px white;
+}
+.nav{
+  display: flex;
+  list-style: none;
+  gap: 5rem;
+}
+li a{
+  color: white;
+  text-decoration: none;
+}
+.navbar-toggler{
+  background-color: white;
+}
+.nav-link{
+  color: white;
+  transition: 1s;
+}
+.nav-link:hover{
+  color: orange;
+  text-decoration: underline yellow;
+}
+
+/* --- TEXT AND LINKS IMPROVEMENTS --- */
+/* Ensure all non-button links are white, even in the footer */
+a:not(.btn) {
+    color: white !important; /* Force white text */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+a:hover:not(.btn) {
+    color: orange !important; /* Highlight on hover */
+    text-decoration: underline;
+}
+
+/* Card and Section Styles */
+.card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.card {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+.card p {
+    text-align: left;
+}
+.virus-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s;
+    height: 100%; 
+}
+.virus-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.virus-item h1 {
+    font-size: 1.5rem;
+    padding: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.virus-item img {
+    max-width: 100px; 
+    height: auto;
+    margin-bottom: 10px;
+}
+.cerd { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Modal Styles */
+.modal-content {
+    background: linear-gradient(135deg, #0a1a2f, #001f3f);
+    color: white;
+    border: 1px solid orange;
+}
+.modal-header {
+    border-bottom: 1px solid orange;
+}
+.modal-body {
+    display: flex;
+    flex-wrap: wrap;
+}
+.modal-info {
+    flex: 1;
+    min-width: 300px;
+    padding-right: 20px;
+}
+.modal-form {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+}
+.form-label {
+    color: white;
+}
+/* Ensure form inputs are visible on dark background */
+.modal-form input, .modal-form select, .modal-form textarea {
+    background-color: rgba(255, 255, 255, 0.08); 
+    color: white; 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.modal-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Custom Buttons */
+.btn-custom-info {
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(100deg, blue, rgb(43, 43, 237));
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-custom-info:hover {
+    background: linear-gradient(100deg, rgb(43, 43, 237), blue);
+}
+
+/* Protection Items - improved contrast/hover effect */
+.protection-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white !important; /* Safety check */
+}
+.protection-item:hover {
+    background: rgba(255, 255, 255, 0.15); 
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.5); /* Orange shadow for a glow effect */
+}
+
+
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column;
+    }
+    .modal-info {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+}
+/* Base Styles */
+#Hello{
+  display: flex;
+  align-items: center;
+ justify-content: space-between;
+  padding: 10px;
+background-color:rgba(128, 128, 128, 0.3);
+ backdrop-filter: blur(60px);    
+ position: sticky;
+ top: 0;
+ z-index: 1000;
+}
+
+*{
+  font-family: sans-serif;
+}
+body{
+ background: linear-gradient(135deg, #0a1a2f, #001f3f);
+   padding: 0;
+  line-height: 1.6;
+  color: white; /* GLOBAL TEXT COLOR IS WHITE */
+}
+
+/* --- FIX: FORCE ALL HEADINGS AND TEXT TO BE WHITE --- */
+/* Select all heading tags and force white color globally */
+h1, h2, h3, h4, h5, h6 {
+    color: white !important;
+    font-weight: 700;
+}
+/* Ensure the body text, cards, and paragraphs are white */
+.card, .protection-item, .card p, .protection-item p, .main-intro p {
+    color: white !important; 
+}
+
+
+/* Special highlight for the main header (optional) */
+h1{
+  padding-left: 6PX;
+  font-size: 1.8rem;
+  transition: 0.5s;
+}
+h1:hover{
+  text-shadow: 0 0 2px orange;
+}
+
+/* Navigation and Links */
+.nav{
+  display: flex;
+  list-style: none;
+  gap: 5rem;
+}
+li a{
+  color: white;
+  text-decoration: none;
+}
+.navbar-toggler{
+  background-color: white;
+}
+.nav-link{
+  color: white;
+  transition: 1s;
+}
+.nav-link:hover{
+  color: orange;
+  text-decoration: underline yellow;
+}
+
+/* Ensure all non-button links are white, even in the footer */
+a:not(.btn) {
+    color: white !important; /* Force white text */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+a:hover:not(.btn) {
+    color: orange !important; /* Highlight on hover */
+    text-decoration: underline;
+}
+
+/* Card and Section Styles */
+.card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.card {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+.card p {
+    text-align: left;
+}
+.virus-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s;
+    height: 100%; 
+}
+.virus-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.virus-item h1 {
+    font-size: 1.5rem;
+    padding: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.virus-item img {
+    max-width: 100px; 
+    height: auto;
+    margin-bottom: 10px;
+}
+.cerd { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Modal Styles */
+.modal-content {
+    background: linear-gradient(135deg, #0a1a2f, #001f3f);
+    color: white;
+    border: 1px solid orange;
+}
+.modal-header {
+    border-bottom: 1px solid orange;
+}
+.modal-body {
+    display: flex;
+    flex-wrap: wrap;
+}
+.modal-info {
+    flex: 1;
+    min-width: 300px;
+    padding-right: 20px;
+}
+.modal-form {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+}
+.form-label {
+    color: white;
+}
+/* Ensure form inputs are visible on dark background */
+.modal-form input, .modal-form select, .modal-form textarea {
+    background-color: rgba(255, 255, 255, 0.08); 
+    color: white; 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.modal-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Custom Buttons */
+.btn-custom-info {
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(100deg, blue, rgb(43, 43, 237));
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-custom-info:hover {
+    background: linear-gradient(100deg, rgb(43, 43, 237), blue);
+}
+
+/* Protection Items */
+.protection-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.protection-item:hover {
+    background: rgba(255, 255, 255, 0.15); 
+    box-shadow: 0 0 15px rgba(255, 165, 0, 0.5); 
+}
+
+
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column;
+    }
+    .modal-info {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+}body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+.product-container, .checkout-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1, h2 {
+    color: #1e88e5;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e53935;
+    margin: 15px 0;
+}
+
+.quantity-control {
+    margin: 15px 0;
+}
+
+#quantity {
+    width: 60px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #43a047;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #388e3c;
+}
+
+/* Checkout specific styles */
+#cart-summary {
+    border: 1px dashed #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+#cart-summary p {
+    margin: 8px 0;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+#goToCartBtn {
+    background-color: #1e88e5;
+}
+
+#goToCartBtn:hover {
+    background-color: #1565c0;
+}
+
+/* Order Confirmation Divs */
+.hidden {
+    display: none;
+}
+
+#order-confirmation {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+}
+
+.order-divs-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.order-div, .quantity-div, .price-div {
+    flex-basis: 30%; /* लगभग 30% जगह लेगा */
+    padding: 10px;
+    margin: 5px;
+    background-color: #fff;
+    border: 1px solid #a5d6a7;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #388e3c;
+    text-align: center;
+}
+/* Footer Styling (Naya CSS) */
+.footer-section {
+    background-color: #08172a; /* Thoda zyada dark background */
+    color: #cccccc;
+    padding: 40px 0;
+    border-top: 3px solid #3b82f6;
+    margin-top: 50px; /* Product grid se thoda gap */
+}
+
+.footer-section h5 {
+    color: #3b82f6; /* Headings ka color blue */
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-section a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block; /* Links ko ek dusre ke neeche lane ke liye */
+    margin-bottom: 8px;
+}
+
+.footer-section a:hover {
+    color: #ffffff; /* Hover par white */
+    text-decoration: underline;
+}
+
+.social-icons a {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: #cccccc;
+}
+
+.social-icons a:hover {
+    color: #3b82f6;
+}
+
+.copyright {
+    padding: 15px 0 5px;
+    border-top: 1px solid rgba(59, 130, 246, 0.2);
+    font-size: 0.9rem;
+    color: #999999;
+}
+
+.form-control-footer {
+    background-color: #123456;
+    border: 1px solid #3b82f6;
+    color: white;
+}
+.form-control-footer::placeholder {
+    color: #cccccc;
+    opacity: 0.7;
+}

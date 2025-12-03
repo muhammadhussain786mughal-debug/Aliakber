@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Virus - Branches & Locations</title>
+
+    <!-- Consistent Bootstrap and Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-9ndCy4pZ8x62Q0G4nKk5zH02fH2kP3X1zJ5g7W3eDkQj0tN4eF5zU6u2y9P5I6tE" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="shortcut icon" href="./image/logo.png" type="image/x-icon">  
+
+    <style>
+        /* --- THEME CONSISTENCY CSS --- */
+        
+        /* Body Background (Deep Blue/Navy) */
+        body {
+            background-color: #0C2D50; 
+            color: white; 
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh; /* Ensure full page background */
+        }
+
+        /* Navigation Bar (Sticky, Dark Blue, Semi-transparent) */
+        #Hello {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: rgba(12, 45, 80, 0.9); 
+            backdrop-filter: blur(8px);    
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #203e5c;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Nav H1 Title */
+        #Hello h1 {
+             color: white !important;
+             font-size: 1.8rem;
+             font-weight: 800;
+             padding-left: 6px;
+        }
+
+        /* Nav Links */
+        .nav-link {
+            color: white;
+            transition: 0.5s;
+        }
+        .nav-link:hover {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+        
+        /* Main Headings */
+        h1, h2, h3, h4, h5 {
+            color: white !important;
+        }
+        
+        /* General text color fallback - SET TO PURE WHITE */
+        p, label {
+            color: #fff !important; 
+        }
+
+        /* Branch Card Styling */
+        .branch-card {
+            background: rgba(18, 52, 86, 0.7); 
+            border-radius: 18px; /* Slightly more rounded */
+            padding: 25px;
+            transition: 0.4s;
+            border: 2px solid #3b82f6; /* Solid Blue Border */
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+            /* Enhanced Shadow for a glowing/neon effect */
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        .branch-card:hover {
+            transform: translateY(-8px); /* Deeper lift */
+            box-shadow: 0 0 15px #3b82f6, 0 12px 30px rgba(0, 0, 0, 0.7); 
+            border-color: #2563eb;
+        }
+        
+        /* Image Placeholder Styling */
+        .branch-image-placeholder {
+            width: 100%;
+            height: 150px; /* Fixed height for consistency */
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #1f4287; /* Dark background for the image */
+            /* Using a subtle pattern/gradient for placeholder effect */
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #79a6e8;
+            border: 1px dashed #3b82f6;
+        }
+
+
+        /* City Name and Icons */
+        .city-name {
+            color: #4dc0b5; /* Teal/Cyan accent for name */
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        .contact-info p {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .contact-info i {
+            width: 25px; /* Fixed width for icon alignment */
+        }
+        
+        /* Operating Hours Styling */
+        .operating-hours {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: rgba(77, 192, 181, 0.1); /* Light background for time */
+            border-radius: 10px;
+            border-left: 5px solid #4dc0b5;
+        }
+
+
+        /* Custom Blue Button Style (Primary Action) */
+        .btn-custom-info {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            transition: background-color 0.3s, transform 0.3s;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-custom-info:hover {
+            background-color: #2563eb;
+            transform: translateY(-1px);
+        }
+        
+        /* Global Banner Style */
+        .global-banner {
+            background: linear-gradient(135deg, #0C2D50 0%, #153e75 100%);
+            padding: 50px 20px;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Footer Link color correction */
+        .footer a.text-reset {
+            color: white;
+            text-decoration: none;
+        }
+        .footer a.text-reset:hover {
+            color: #3b82f6;
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg" id="Hello">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><img src="./image/logo.png" height="80px" alt=""></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="background-color: white;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="About.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="./addtocart (1) (1).html">Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="branches.html">Branches</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Branches Section -->
+    <div class="container py-5">
+        
+        <!-- Global Footprint Banner -->
+        <div class="global-banner">
+            <!-- Removed text-white-50 for pure white text -->
+            <h2 class="text-white fw-bold display-5"><i class="fas fa-satellite-dish me-3 text-info"></i> Our Global Footprint</h2>
+            <p class="lead mt-3 mb-0">Connecting public health with localized care. Find the Vertex Viruses center closest to you.</p>
+        </div>
+        
+        <h2 class="text-center mb-5" style="text-decoration: underline #3b82f6;">Pakistan Network Centers</h2>
+        
+        <div id="branchGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+            
+            <!-- Branch Card 1: Karachi -->
+<div class="col">
+    <div class="branch-card">
+        <div class="branch-image-placeholder">
+    <img src="./image/kara.jfif" alt="Karachi Branch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+        </div>
+        <h3 class="city-name"><i class="fas fa-virus me-2"></i> Karachi Branch</h3>
+        <p>The central research and prevention hub of Pakistan, focusing on viral outbreaks and public health safety.</p>
+        <hr class="text-white-50">
+        <div class="contact-info">
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-2"></i> Shahrah-e-Faisal, Karachi</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill text-info me-2"></i> +92 21 3890 1122</p>
+        </div>
+        <div class="operating-hours mt-auto">
+            <p class="fw-bold mb-0"><i class="bi bi-clock-fill text-success me-2"></i> Operating Hours:</p>
+            <p class="small mb-0">Monday - Saturday: 9:00 AM – 6:00 PM</p>
+        </div>
+        <a href="https://maps.app.goo.gl/VVKarachi" target="_blank" class="btn btn-custom-info w-100 mt-3">
+            <i class="bi bi-map"></i> Get Directions
+        </a>
+    </div>
+</div>
+
+<!-- Branch Card 2: Lahore -->
+<div class="col">
+    <div class="branch-card">
+        <div class="branch-image-placeholder">
+    <img src="./image/lahore.jfif" alt="Karachi Branch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+        </div>
+        <h3 class="city-name"><i class="fas fa-dna me-2"></i> Lahore Branch</h3>
+        <p>A leading viral diagnostics and research center supporting central Punjab.</p>
+        <hr class="text-white-50">
+        <div class="contact-info">
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-2"></i> Gulberg III, Lahore</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill text-info me-2"></i> +92 42 5678 3344</p>
+        </div>
+        <div class="operating-hours mt-auto">
+            <p class="fw-bold mb-0"><i class="bi bi-clock-fill text-success me-2"></i> Operating Hours:</p>
+            <p class="small mb-0">Monday - Friday: 9:30 AM – 5:30 PM</p>
+        </div>
+        <a href="https://maps.app.goo.gl/VVLahore" target="_blank" class="btn btn-custom-info w-100 mt-3">
+            <i class="bi bi-map"></i> Get Directions
+        </a>
+    </div>
+</div>
+
+<!-- Branch Card 3: Islamabad -->
+<div class="col">
+    <div class="branch-card">
+        <div class="branch-image-placeholder">
+                <img src="./image/islamabad.jfif" alt="Karachi Branch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+
+        </div>
+        <h3 class="city-name"><i class="fas fa-microscope me-2"></i> Islamabad Branch</h3>
+        <p>Specializing in national virology analytics, medical data research, and rapid response coordination.</p>
+        <hr class="text-white-50">
+        <div class="contact-info">
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-2"></i> Blue Area, Islamabad</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill text-info me-2"></i> +92 51 9001 2211</p>
+        </div>
+        <div class="operating-hours mt-auto">
+            <p class="fw-bold mb-0"><i class="bi bi-clock-fill text-success me-2"></i> Operating Hours:</p>
+            <p class="small mb-0">Monday - Saturday: 8:00 AM – 4:00 PM</p>
+        </div>
+        <a href="https://maps.app.goo.gl/VVIslamabad" target="_blank" class="btn btn-custom-info w-100 mt-3">
+            <i class="bi bi-map"></i> Get Directions
+        </a>
+    </div>
+</div>
+
+<!-- Branch Card 4: Peshawar -->
+<div class="col">
+    <div class="branch-card">
+        <div class="branch-image-placeholder">
+                <img src="./image/peshawer.jfif" alt="Karachi Branch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+
+        </div>
+        <h3 class="city-name"><i class="fas fa-hospital me-2"></i> Peshawar Branch</h3>
+        <p>A vital center for emergency response, disease surveillance, and western-region healthcare support.</p>
+        <hr class="text-white-50">
+        <div class="contact-info">
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-2"></i> University Road, Peshawar</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill text-info me-2"></i> +92 91 7788 2244</p>
+        </div>
+        <div class="operating-hours mt-auto">
+            <p class="fw-bold mb-0"><i class="bi bi-clock-fill text-success me-2"></i> Operating Hours:</p>
+            <p class="small mb-0">Monday - Friday: 9:00 AM – 5:00 PM</p>
+        </div>
+        <a href="https://maps.app.goo.gl/VVPeshawar" target="_blank" class="btn btn-custom-info w-100 mt-3">
+            <i class="bi bi-map"></i> Get Directions
+        </a>
+    </div>
+</div>
+
+<!-- Branch Card 5: Quetta -->
+<div class="col">
+    <div class="branch-card">
+        <div class="branch-image-placeholder">
+                <img src="./image/queta.jfif" alt="Karachi Branch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+
+        </div>
+        <h3 class="city-name"><i class="fas fa-virus-covid me-2"></i> Quetta Branch</h3>
+        <p>Dedicated to serving Balochistan with modern viral testing and medical assistance.</p>
+        <hr class="text-white-50">
+        <div class="contact-info">
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-2"></i> Jinnah Road, Quetta</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill text-info me-2"></i> +92 81 6677 9922</p>
+        </div>
+        <div class="operating-hours mt-auto">
+            <p class="fw-bold mb-0"><i class="bi bi-clock-fill text-success me-2"></i> Operating Hours:</p>
+            <p class="small mb-0">Monday - Saturday: 8:30 AM – 4:30 PM</p>
+        </div>
+        <a href="https://maps.app.goo.gl/VVQuetta" target="_blank" class="btn btn-custom-info w-100 mt-3">
+            <i class="bi bi-map"></i> Get Directions
+        </a>
+    </div>
+</div>
+
+<!-- Branch Card 6: Faisalabad -->
+<div class="col">
+    <div class="branch-card">
+        <div class="branch-image-placeholder">
+                <img src="./image/faisalabad.jfif" alt="Karachi Branch" style="width:100%; height:100%; object-fit:cover; border-radius:10px;">
+
+        </div>
+        <h3 class="city-name"><i class="fas fa-vial-virus me-2"></i> Faisalabad Branch</h3>
+        <p>Focused on industrial-area healthcare, viral screening, and preventive awareness programs.</p>
+        <hr class="text-white-50">
+        <div class="contact-info">
+            <p class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-2"></i> D-Ground, Faisalabad</p>
+            <p class="mb-1"><i class="bi bi-telephone-fill text-info me-2"></i> +92 41 5550 1122</p>
+        </div>
+        <div class="operating-hours mt-auto">
+            <p class="fw-bold mb-0"><i class="bi bi-clock-fill text-success me-2"></i> Operating Hours:</p>
+            <p class="small mb-0">Monday - Saturday: 9:00 AM – 5:00 PM</p>
+        </div>
+        <a href="https://maps.app.goo.gl/VVFaisalabad" target="_blank" class="btn btn-custom-info w-100 mt-3">
+            <i class="bi bi-map"></i> Get Directions
+        </a>
+    </div>
+</div>
+
+
+        </div>
+        
+        <!-- Tips Card -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="p-4 rounded-3 border border-warning" style="background-color: rgba(253, 184, 19, 0.1);">
+                    <h4 class="text-warning mb-3"><i class="fas fa-exclamation-triangle me-2"></i> Important Travel Tips</h4>
+                    <!-- ul has text-white, ensuring list items are white -->
+                   <ul class="text-white list-unstyled"> 
+    <li><i class="bi bi-check-circle-fill me-2 text-success"></i> <b>Book Appointment:</b> Please book your appointment online or by phone before visiting.</li>
+
+    <li><i class="bi bi-check-circle-fill me-2 text-success"></i> <b>Carry ID:</b> Please bring a valid identification document with you.</li>
+
+    <li><i class="bi bi-check-circle-fill me-2 text-success"></i> <b>Mask Policy:</b> Wearing a mask may be mandatory inside the center.</li>
+</ul>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="text-center text-lg-start bg-dark text-light mt-5 footer">
+        <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+            <div class="me-5 d-none d-lg-block">
+                <span>Stay connected with us:</span>
+            </div>
+            <div>
+                <a href="#" class="me-4 text-reset"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="me-4 text-reset"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="me-4 text-reset"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="me-4 text-reset"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="me-4 text-reset"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </section>
+        <section class="mt-4">
+            <div class="container text-center text-md-start">
+                <div class="row mt-3">
+                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                        <h5 class="text-uppercase fw-bold mb-3"><i class="fas fa-virus me-2"></i>Vertex Viruses</h5>
+                        <p style="font-size: 15px;">Vertex Viruses is an informative platform that helps you learn about different viruses, their symptoms, prevention, vaccination, and awareness. Our mission is to keep people safe and educated with authentic information.</p>
+                    </div>
+                    <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <h5 class="text-uppercase fw-bold mb-3">Quick Links</h5>
+                        <p><a href="index.html" class="text-reset">Home</a></p>
+                        <p><a href="About.html" class="text-reset">About</a></p>
+                        <p><a href="Contact.html" class="text-reset">Contact</a></p>
+                        <p><a href="Register.html" class="text-reset">Register</a></p>
+                    </div>
+                    <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+                        <h5 class="text-uppercase fw-bold mb-3">Useful Info</h5>
+                        <p><a href="#" class="text-reset">Symptoms</a></p>
+                        <p><a href="#" class="text-reset">Prevention</a></p>
+                        <p><a href="#" class="text-reset">Vaccination</a></p>
+                        <p><a href="#" class="text-reset">Awareness</a></p>
+                    </div>
+                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                        <h5 class="text-uppercase fw-bold mb-3">Contact</h5>
+                        <p><i class="fas fa-home me-3"></i> Karachi, Pakistan</p>
+                        <p><i class="fas fa-envelope me-3"></i> support@vertexviruses.com</p>
+                        <p><i class="fas fa-phone me-3"></i> +92 300 1234567</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="text-center p-3" style="background-color: rgba(255,255,255,0.1); font-size: 15px;">
+            © 2025 Vertex Viruses — All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5N7V2zI0zI95E/9I/q0t7F7r4f5W" crossorigin="anonymous"></script>
+</body>
+</html>
